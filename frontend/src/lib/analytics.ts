@@ -1,7 +1,8 @@
 // Google Analytics 4 through gtag.js.
-// Page views are sent by hand on every route change (see RouteTracker), so in the
-// web stream's Enhanced measurement settings turn off "Page changes based on
-// browser history events" to avoid counting each page twice.
+// The Google tag sends the first page_view when it loads. Later page changes are
+// sent by hand (see RouteTracker), so in the web stream's Enhanced measurement
+// settings turn off "Page changes based on browser history events" to avoid
+// counting those twice.
 
 type Params = Record<string, unknown>;
 
@@ -51,7 +52,7 @@ export function initAnalytics() {
 
   // Add ?debug_mode=1 to any URL to see this visit in Admin > DebugView.
   const debug = new URLSearchParams(window.location.search).has('debug_mode');
-  window.gtag('config', MEASUREMENT_ID, { send_page_view: false, ...(debug ? { debug_mode: true } : {}) });
+  window.gtag('config', MEASUREMENT_ID, debug ? { debug_mode: true } : {});
 }
 
 export function track(name: string, params: Params = {}) {

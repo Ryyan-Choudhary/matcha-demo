@@ -18,6 +18,7 @@ const TITLES: Record<string, string> = {
 function RouteTracker() {
   const { pathname, search } = useLocation();
   const last = useRef('');
+  const firstLoad = useRef(true);
 
   useEffect(() => {
     const title = TITLES[pathname] ?? 'Page not found | Chasen Matcha Bar';
@@ -26,6 +27,12 @@ function RouteTracker() {
     // StrictMode runs effects twice in development, so skip repeats of the same page.
     if (last.current === pathname + search) return;
     last.current = pathname + search;
+    // The Google tag sends the first page_view itself when it loads, so only
+    // page changes inside the app are sent from here.
+    if (firstLoad.current) {
+      firstLoad.current = false;
+      return;
+    }
     trackPageView(title);
   }, [pathname, search]);
 
