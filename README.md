@@ -27,7 +27,7 @@ Open http://localhost:5173. Without a Measurement ID, every event is printed to 
 ## Set up GA4 for the demo
 
 1. Make a new GA4 property and web stream just for this demo, so demo traffic stays out of real data.
-2. In the web stream's Enhanced measurement settings, open Page views and turn off **Page changes based on browser history events**. The site sends its own `page_view` on every page change, so leaving this on counts pages twice.
+2. In the web stream's Enhanced measurement settings, open Page views and turn off **Page changes based on browser history events**. The Google tag counts the first page of a visit, and the site sends its own `page_view` for every page change after that, so leaving this on counts those pages twice.
 3. Optional: to see `membership_tier`, `seating` or `party_size` in reports, add them as event-scoped custom dimensions.
 4. Mark `purchase`, `sign_up` and `reserve_table` as key events.
 
@@ -37,7 +37,8 @@ Add `?debug_mode=1` to any URL to see that visit in DebugView.
 
 | Where | Event | Type |
 |---|---|---|
-| Every page | `page_view` | Automatic, sent by the site |
+| First page of a visit | `page_view` | Automatic, sent by the Google tag |
+| Every later page change | `page_view` | Sent by the site |
 | Menu loads | `view_item_list` | Recommended |
 | Add to order | `add_to_cart` | Recommended |
 | Deals page loads | `view_promotion` | Recommended |
